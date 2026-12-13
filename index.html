@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MADAME BANGKOK — Beauté, Élégance, Raffinement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        // ตั้งค่าธีมสีและฟอนต์หลักสำหรับแบรนด์ MADAME BANGKOK
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-dark': '#0D0706',
+                        'brand-surface': '#190C0A',
+                        'brand-crimson': '#6E1612',
+                        'brand-gold': '#D4A843',
+                        'brand-gold-light': '#E7C573',
+                        'brand-cream': '#FBF5EE',
+                        'brand-muted': '#C7B6AE'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Thai"', 'sans-serif'],
+                        thai: ['"Noto Sans Thai"', '"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #0D0706;
+            color: #FBF5EE;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-editorial {
+            font-family: 'Cormorant Garamond', 'Noto Sans Thai', Georgia, serif;
+        }
+        .hero-aura {
+            background: radial-gradient(circle at 68% 42%, rgba(128, 22, 16, 0.34) 0%, rgba(42, 11, 9, 0.16) 45%, rgba(13, 7, 6, 0) 72%);
+        }
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, rgba(212, 168, 67, 0) 0%, rgba(212, 168, 67, 0.55) 50%, rgba(212, 168, 67, 0) 100%);
+        }
+        /* ยกระดับมิติความลึก ความนูนของพื้นผิว และแสงสะท้อนโทนทอง-แดงเข้มระดับพรีเมียม */
+        .luxury-frame {
+            background:
+                linear-gradient(145deg, rgba(231, 197, 115, 0.14) 0%, rgba(110, 22, 18, 0.16) 45%, rgba(25, 12, 10, 0.92) 100%);
+            box-shadow:
+                0 28px 65px -14px rgba(0, 0, 0, 0.92),
+                0 12px 30px -10px rgba(110, 22, 18, 0.42),
+                0 0 0 1px rgba(212, 168, 67, 0.24),
+                inset 0 1px 1px 0 rgba(251, 245, 238, 0.24),
+                inset 0 -1px 1px 0 rgba(212, 168, 67, 0.16);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.38s ease;
+        }
+        .luxury-frame:hover {
+            transform: translateY(-5px);
+            border-color: rgba(231, 197, 115, 0.78);
+            box-shadow:
+                0 36px 78px -12px rgba(0, 0, 0, 0.96),
+                0 16px 36px -8px rgba(110, 22, 18, 0.56),
+                0 0 32px -4px rgba(212, 168, 67, 0.34),
+                inset 0 1px 1px 0 rgba(255, 250, 235, 0.34),
+                inset 0 -1px 2px 0 rgba(212, 168, 67, 0.28);
+        }
+        .luxury-card {
+            position: relative;
+            background:
+                radial-gradient(circle at 85% 12%, rgba(212, 168, 67, 0.11) 0%, rgba(212, 168, 67, 0) 48%),
+                linear-gradient(160deg, rgba(44, 18, 14, 0.95) 0%, rgba(20, 9, 8, 0.97) 58%, rgba(11, 6, 5, 0.99) 100%);
+            box-shadow:
+                0 24px 52px -14px rgba(0, 0, 0, 0.9),
+                0 8px 22px -8px rgba(110, 22, 18, 0.35),
+                0 0 0 1px rgba(212, 168, 67, 0.2),
+                inset 0 1px 0 0 rgba(251, 245, 238, 0.16),
+                inset 0 -1px 0 0 rgba(0, 0, 0, 0.75);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.38s ease;
+        }
+        .luxury-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(231, 197, 115, 0.78);
+            box-shadow:
+                0 34px 70px -12px rgba(0, 0, 0, 0.96),
+                0 16px 34px -8px rgba(110, 22, 18, 0.58),
+                0 0 34px -4px rgba(212, 168, 67, 0.32),
+                inset 0 1px 0 0 rgba(255, 250, 235, 0.28),
+                inset 0 -1px 0 0 rgba(212, 168, 67, 0.18);
+        }
+        .luxury-btn-gold {
+            background-image: linear-gradient(135deg, #E7C573 0%, #D4A843 48%, #A87F22 100%);
+            box-shadow:
+                0 12px 28px -6px rgba(212, 168, 67, 0.46),
+                0 6px 14px -3px rgba(0, 0, 0, 0.75),
+                0 0 0 1px rgba(255, 248, 220, 0.35),
+                inset 0 1px 1px 0 rgba(255, 253, 242, 0.65),
+                inset 0 -2px 3px 0 rgba(110, 76, 10, 0.45);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+        }
+        .luxury-btn-gold:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow:
+                0 18px 36px -6px rgba(231, 197, 115, 0.62),
+                0 8px 20px -3px rgba(0, 0, 0, 0.85),
+                0 0 24px -4px rgba(212, 168, 67, 0.42),
+                inset 0 1px 1px 0 rgba(255, 255, 255, 0.8),
+                inset 0 -2px 3px 0 rgba(110, 76, 10, 0.5);
+        }
+        .premium-pill-active {
+            background-image: linear-gradient(135deg, #E7C573 0%, #D4A843 55%, #B58927 100%);
+            box-shadow:
+                0 10px 22px -6px rgba(212, 168, 67, 0.45),
+                0 4px 10px -2px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 0 rgba(255, 252, 238, 0.6);
+        }
+        .premium-pill-idle {
+            background: linear-gradient(155deg, rgba(38, 16, 13, 0.88) 0%, rgba(17, 8, 7, 0.94) 100%);
+            box-shadow:
+                0 8px 18px -8px rgba(0, 0, 0, 0.85),
+                inset 0 1px 0 0 rgba(251, 245, 238, 0.1);
+        }
+        .premium-pill-idle:hover {
+            box-shadow:
+                0 12px 24px -8px rgba(0, 0, 0, 0.92),
+                0 0 16px -4px rgba(212, 168, 67, 0.24),
+                inset 0 1px 0 0 rgba(251, 245, 238, 0.2);
+        }
+        .section-glow-top {
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(110, 22, 18, 0.36) 0%, rgba(212, 168, 67, 0.09) 36%, rgba(13, 7, 6, 0) 74%);
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-brand-cream antialiased selection:bg-brand-gold selection:text-brand-dark">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-brand-dark/95 backdrop-blur-md border-b border-brand-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <!-- ชื่อแบรนด์และสโลแกน -->
+            <a href="#accueil" class="flex flex-col leading-tight group shrink-0">
+                <span class="font-editorial text-lg sm:text-2xl font-semibold tracking-[0.14em] text-brand-cream group-hover:text-brand-gold-light transition">
+                    MADAME BANGKOK
+                </span>
+                <span class="text-[9px] sm:text-[10px] tracking-[0.24em] text-brand-gold uppercase">
+                    BEAUTÉ · ÉLÉGANCE · RAFFINEMENT
+                </span>
+            </a>
+
+            <!-- เมนูนำทาง (มือถือ + เดสก์ท็อป) -->
+            <nav aria-label="Primary Navigation" class="flex items-center gap-3 sm:gap-7 text-xs sm:text-sm text-brand-cream/90">
+                <a href="#contact" class="hover:text-brand-gold transition py-1">contact</a>
+            </nav>
+        </div>
+        <div class="gold-divider"></div>
+    </header>
+
+    <!-- ==================== SECTION 1: HERO ==================== -->
+    <section id="accueil" class="relative hero-aura pt-8 sm:pt-14 pb-12 sm:pb-20 border-b border-brand-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <!-- คอลัมน์ข้อความฝั่งซ้าย -->
+                <div class="lg:col-span-6 space-y-5 sm:space-y-6 text-left">
+                    <p class="text-[11px] sm:text-xs tracking-[0.26em] uppercase text-brand-gold font-medium">
+                        L'UNIVERS DE LA BEAUTÉ
+                    </p>
+                    <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-normal leading-[1.03] tracking-tight text-brand-cream">
+                        Révélez votre <span class="italic text-brand-gold-light">beauté.</span>
+                    </h1>
+                    <p class="text-sm sm:text-base text-brand-muted max-w-xl leading-relaxed font-light">
+                        Découvrez une sélection de cosmétiques et de soins pensée pour accompagner vos rituels de beauté, jour après jour.
+                    </p>
+                    <div class="pt-1 flex flex-wrap items-center gap-3">
+                        <a href="#boutique" class="luxury-btn-gold inline-flex items-center justify-center bg-gradient-to-r from-brand-gold to-[#B88E2B] hover:from-brand-gold-light hover:to-brand-gold text-brand-dark font-editorial font-semibold tracking-[0.14em] text-base sm:text-lg px-6 sm:px-7 py-3 sm:py-3.5 rounded-lg transition cursor-pointer">
+                            Accueil
+                        </a>
+                    </div>
+                </div>
+
+                <!-- คอลัมน์รูปภาพฝั่งขวา -->
+                <div class="lg:col-span-6 flex justify-center">
+                    <div class="luxury-frame w-full max-w-md sm:max-w-lg rounded-2xl overflow-hidden border border-brand-gold/35 bg-brand-surface/80 p-2.5 sm:p-3">
+                        <div class="aspect-[3/4] w-full overflow-hidden rounded-xl bg-brand-dark">
+                            <img
+                                src="./line_oa_chat_261213_111453.jpeg"
+                                alt="Madame Bangkok — ชุดไทยสีแดงทองยืนไหว้อย่างสง่างาม"
+                                class="w-full h-full object-cover object-top"
+                                onerror="if(!this.dataset.retried){this.dataset.retried='true'; this.src='https://raw.githubusercontent.com/jxlly0webb/Fff/main/line_oa_chat_261213_111453.jpeg';}"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 2: BOUTIQUE / MADAME BANGKOK ==================== -->
+    <section id="boutique" class="relative py-12 sm:py-20 bg-brand-dark section-glow-top">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <!-- หัวข้อหมวดสินค้า -->
+            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+                <p class="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-brand-gold mb-2">
+                    NOTRE SÉLECTION
+                </p>
+                <h2 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal tracking-[0.06em] text-brand-gold-light uppercase">
+                    MADAME BANGKOK
+                </h2>
+            </div>
+
+            <!-- ปุ่มตัวกรองหมวดหมู่ (Mobile-First Scroll / Wrap) -->
+            <div id="category-tabs" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8 sm:mb-12">
+                <button type="button" data-cat="all" onclick="selectCategory('all')" class="cat-btn active premium-pill-active px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium border border-brand-gold text-brand-dark transition cursor-pointer">
+                    Nos produits
+                </button>
+                <button type="button" data-cat="โลชั่น" onclick="selectCategory('โลชั่น')" class="cat-btn premium-pill-idle px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium border border-brand-gold/35 text-brand-cream hover:border-brand-gold hover:text-brand-gold-light transition cursor-pointer">
+                    Soins du visage
+                </button>
+                <button type="button" data-cat="สครับ" onclick="selectCategory('สครับ')" class="cat-btn premium-pill-idle px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium border border-brand-gold/35 text-brand-cream hover:border-brand-gold hover:text-brand-gold-light transition cursor-pointer">
+                    Soins du corps
+                </button>
+                <button type="button" data-cat="เซรั่ม" onclick="selectCategory('เซรั่ม')" class="cat-btn premium-pill-idle px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium border border-brand-gold/35 text-brand-cream hover:border-brand-gold hover:text-brand-gold-light transition cursor-pointer">
+                    Compléments alimentaires
+                </button>
+                <button type="button" data-cat="สำหรับเด็ก" onclick="selectCategory('สำหรับเด็ก')" class="cat-btn premium-pill-idle px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium border border-brand-gold/35 text-brand-cream hover:border-brand-gold hover:text-brand-gold-light transition cursor-pointer">
+                    Promotions
+                </button>
+            </div>
+
+            <!-- กริดแสดงรูปภาพสินค้า -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 justify-items-center"></div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 3: CONTACT ==================== -->
+    <section id="contact" class="relative py-12 sm:py-20 bg-brand-surface/50 border-t border-brand-gold/20 section-glow-top">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 text-center">
+            <div class="luxury-card rounded-2xl border border-brand-gold/35 px-6 sm:px-12 py-10 sm:py-14 space-y-6">
+                <h2 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-brand-gold-light drop-shadow-[0_4px_18px_rgba(212,168,67,0.22)]">
+                    Notre magasin
+                </h2>
+                <p class="text-xs sm:text-sm tracking-[0.2em] uppercase text-brand-gold font-medium">
+                    PRODUITS THAÏLANDAIS PAR MADAME BANGKOK
+                </p>
+                <div class="space-y-1 text-sm sm:text-base text-brand-cream">
+                    <p class="font-semibold text-brand-gold-light">Adresse du magasin :</p>
+                    <p class="text-brand-muted">Angré Château, Rue M109, Côte d’Ivoire</p>
+                </div>
+                <div class="space-y-2 text-sm sm:text-base text-brand-cream">
+                    <p class="font-semibold text-brand-gold-light">Téléphones :</p>
+                    <ul class="space-y-1 text-brand-muted">
+                        <li><a href="tel:+2250719093255" class="hover:text-brand-gold-light transition">+225 0719093255</a></li>
+                        <li><a href="tel:+2250712758419" class="hover:text-brand-gold-light transition">+225 0712758419</a></li>
+                        <li><a href="tel:+2250799916993" class="hover:text-brand-gold-light transition">+225 0799916993</a></li>
+                    </ul>
+                </div>
+
+                <!-- รูปภาพคิวอาร์โค้ดในหน้าที่ 3 -->
+                <div class="pt-2 flex justify-center">
+                    <div class="luxury-frame w-48 sm:w-56 rounded-2xl overflow-hidden border border-brand-gold/40 bg-brand-surface/80 p-2.5">
+                        <div class="aspect-[3/4] w-full overflow-hidden rounded-xl bg-brand-dark/60">
+                            <img
+                                src="./line_oa_chat_261213_120204.jpeg"
+                                alt="QR Code Madame Bangkok"
+                                onclick="openImageLightbox(this.src, this.alt)"
+                                title="คลิกเพื่อขยายดูรายละเอียด"
+                                class="w-full h-full object-cover cursor-pointer transition-transform duration-300 hover:scale-[1.02]"
+                                onerror="if(!this.dataset.retried){this.dataset.retried='true'; this.src='https://raw.githubusercontent.com/jxlly0webb/Fff/5e6fd9e13258ce848dce451565878591af56c630/line_oa_chat_261213_120204.jpeg';}"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ช่อง contact (TikTok และ Facebook) ในหน้าที่ 3 -->
+                <div id="contact-socials" class="pt-4 border-t border-brand-gold/20 space-y-3">
+                    <p class="text-xs sm:text-sm tracking-[0.2em] uppercase text-brand-gold font-semibold">
+                        contact
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                        <a
+                            href="https://www.tiktok.com/@madame.bangkok2?_r=1&_t=ZS-9CBSdaSf3cE"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="luxury-btn-gold inline-flex items-center justify-center bg-gradient-to-r from-brand-gold to-[#B88E2B] hover:from-brand-gold-light hover:to-brand-gold text-brand-dark font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-lg transition"
+                        >
+                            TikTok
+                        </a>
+                        <!-- ปรับกรอบและสีของปุ่ม Facebook ให้เหมือนกันกับปุ่ม TikTok -->
+                        <a
+                            href="https://www.facebook.com/share/158FSVPWmgE/?mibextid=wwXIfr"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="luxury-btn-gold inline-flex items-center justify-center bg-gradient-to-r from-brand-gold to-[#B88E2B] hover:from-brand-gold-light hover:to-brand-gold text-brand-dark font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-lg transition"
+                        >
+                            Facebook
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="py-6 border-t border-brand-gold/15 text-center text-xs text-brand-muted bg-brand-dark">
+        <p class="font-editorial text-sm tracking-[0.16em] text-brand-gold-light">MADAME BANGKOK</p>
+        <p class="mt-1">BEAUTÉ · ÉLÉGANCE · RAFFINEMENT</p>
+    </footer>
+
+    <!-- ==================== CART DRAWER (หน้าต่างตะกร้าสินค้าใช้งานจริง) ==================== -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <div class="fixed inset-0 bg-black/75 backdrop-blur-sm" onclick="closeCartModal()"></div>
+        <div class="fixed inset-y-0 right-0 max-w-full w-full sm:w-96 bg-brand-surface border-l border-brand-gold/35 shadow-2xl flex flex-col justify-between p-5 sm:p-6 z-10">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-brand-gold/20">
+                    <h3 class="font-editorial text-2xl text-brand-gold-light">Panier</h3>
+                    <button type="button" onclick="closeCartModal()" aria-label="ปิดตะกร้าสินค้า" class="w-9 h-9 rounded-lg border border-brand-gold/40 text-brand-cream hover:border-brand-gold hover:text-brand-gold transition flex items-center justify-center text-lg cursor-pointer">
+                        &times;
+                    </button>
+                </div>
+                <div id="cart-items" class="mt-5 space-y-3 max-h-[60vh] overflow-y-auto text-sm text-brand-muted">
+                    <p class="text-center py-10">ตะกร้าสินค้าของคุณยังว่างอยู่</p>
+                </div>
+            </div>
+            <div class="pt-4 border-t border-brand-gold/20 space-y-3">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-brand-muted">จำนวนรายการทั้งหมด</span>
+                    <span id="cart-total-qty" class="font-semibold text-brand-gold-light">0 ชิ้น</span>
+                </div>
+                <button type="button" onclick="checkoutOrder()" class="w-full bg-gradient-to-r from-brand-gold to-[#B89028] hover:from-brand-gold-light hover:to-brand-gold text-brand-dark font-semibold py-3.5 rounded-lg transition shadow-lg cursor-pointer">
+                    ยืนยันการสั่งซื้อ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== IMAGE LIGHTBOX MODAL (หน้าต่างขยายรูปภาพในหน้า 2) ==================== -->
+    <div id="image-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" onclick="closeImageLightbox(event)">
+        <div class="relative max-w-2xl w-full bg-brand-surface border border-brand-gold/50 rounded-2xl p-3 sm:p-4 shadow-2xl" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeImageLightbox()" aria-label="ปิดหน้าต่างรูปภาพ" class="absolute -top-3 -right-3 z-10 w-10 h-10 rounded-full bg-brand-gold text-brand-dark font-bold text-xl flex items-center justify-center shadow-lg hover:bg-brand-gold-light transition cursor-pointer">
+                &times;
+            </button>
+            <div class="w-full max-h-[80vh] overflow-auto flex items-center justify-center rounded-xl bg-brand-dark/60">
+                <img id="lightbox-img" src="" alt="" class="w-full h-auto max-h-[78vh] object-contain rounded-xl">
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION (แจ้งเตือนแทน alert) ==================== -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-brand-surface border border-brand-gold/60 text-brand-cream px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-brand-gold"></span>
+            <span id="toast-message">ดำเนินการเรียบร้อยแล้ว</span>
+        </div>
+    </div>
+
+    <script>
+        // สถานะตะกร้าสินค้า
+        let cartItems = [];
+
+        // แสดงข้อความแจ้งเตือนด้านล่างขวา
+        function showToast(message) {
+            try {
+                const box = document.getElementById('toast-box');
+                const msg = document.getElementById('toast-message');
+                if (!box || !msg) return;
+                msg.textContent = message;
+                box.classList.remove('translate-y-20', 'opacity-0');
+                box.classList.add('translate-y-0', 'opacity-100');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => {
+                    box.classList.remove('translate-y-0', 'opacity-100');
+                    box.classList.add('translate-y-20', 'opacity-0');
+                }, 2600);
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // อัปเดตตัวเลขจำนวนสินค้าในปุ่มตะกร้า
+        function updateCartUI() {
+            try {
+                const countEl = document.getElementById('cart-count');
+                const totalQtyEl = document.getElementById('cart-total-qty');
+                const listEl = document.getElementById('cart-items');
+
+                const totalQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
+                if (countEl) countEl.textContent = `(${totalQty})`;
+                if (totalQtyEl) totalQtyEl.textContent = `${totalQty} ชิ้น`;
+
+                if (!listEl) return;
+                if (cartItems.length === 0) {
+                    listEl.innerHTML = '<p class="text-center py-10">ตะกร้าสินค้าของคุณยังว่างอยู่</p>';
+                    return;
+                }
+
+                listEl.innerHTML = cartItems.map((item, index) => `
+                    <div class="flex items-center justify-between gap-3 bg-brand-dark/80 border border-brand-gold/25 rounded-xl p-3">
+                        <div class="min-w-0">
+                            <p class="font-medium text-brand-cream truncate">${item.name}</p>
+                            <p class="text-xs text-brand-gold">จำนวน: ${item.qty} ชิ้น</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="changeItemQty(${index}, -1)" class="w-7 h-7 rounded border border-brand-gold/40 text-brand-cream hover:border-brand-gold cursor-pointer">-</button>
+                            <button type="button" onclick="changeItemQty(${index}, 1)" class="w-7 h-7 rounded border border-brand-gold/40 text-brand-cream hover:border-brand-gold cursor-pointer">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // ปรับจำนวนสินค้าในตะกร้า
+        function changeItemQty(index, delta) {
+            try {
+                if (!cartItems[index]) return;
+                cartItems[index].qty += delta;
+                if (cartItems[index].qty <= 0) {
+                    cartItems.splice(index, 1);
+                }
+                updateCartUI();
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // เปิด / ปิดหน้าต่างตะกร้าสินค้า
+        function openCartModal() {
+            const modal = document.getElementById('cart-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCartModal() {
+            const modal = document.getElementById('cart-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // ยืนยันการสั่งซื้อ
+        function checkoutOrder() {
+            if (cartItems.length === 0) {
+                showToast('กรุณาเลือกรายการสินค้าก่อนยืนยันการสั่งซื้อ');
+                return;
+            }
+            cartItems = [];
+            updateCartUI();
+            closeCartModal();
+            showToast('บันทึกคำสั่งซื้อเรียบร้อยแล้ว ขอบคุณที่ไว้วางใจ MADAME BANGKOK');
+        }
+
+        // เปลี่ยนแท็บหมวดหมู่สินค้า
+        function selectCategory(category) {
+            const buttons = document.querySelectorAll('.cat-btn');
+            buttons.forEach(btn => {
+                const isActive = btn.getAttribute('data-cat') === category;
+                btn.classList.toggle('active', isActive);
+                if (isActive) {
+                    btn.className = 'cat-btn active premium-pill-active px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium border border-brand-gold text-brand-dark transition cursor-pointer';
+                } else {
+                    btn.className = 'cat-btn premium-pill-idle px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-medium border border-brand-gold/35 text-brand-cream hover:border-brand-gold hover:text-brand-gold-light transition cursor-pointer';
+                }
+            });
+            renderProducts(category);
+        }
+
+        // แสดงรายการสินค้าตามหมวดหมู่
+        function renderProducts(category = 'all') {
+            try {
+                const grid = document.getElementById('product-grid');
+                if (!grid) return;
+
+                // หากเลือกหมวด Soins du visage (โลชั่น) ให้แสดงรูปภาพสินค้า line_oa_chat_261213_122351.jpeg ขนาด 3:4
+                if (category === 'โลชั่น') {
+                    grid.className = "grid grid-cols-1 gap-6 sm:gap-8 justify-items-center";
+                    grid.innerHTML = `
+                        <div class="luxury-card w-full max-w-xs sm:max-w-sm rounded-2xl overflow-hidden border border-brand-gold/40 p-3">
+                            <div class="aspect-[3/4] w-full overflow-hidden rounded-xl bg-brand-dark/50">
+                                <img
+                                    src="./line_oa_chat_261213_122351.jpeg"
+                                    alt="Soins du visage - Madame Bangkok"
+                                    onclick="openImageLightbox(this.src, this.alt)"
+                                    title="คลิกเพื่อขยายดูรายละเอียด"
+                                    class="w-full h-full object-cover cursor-pointer transition-transform duration-300 hover:scale-[1.02]"
+                                    onerror="if(!this.dataset.retried){this.dataset.retried='true'; this.src='https://raw.githubusercontent.com/jxlly0webb/Fff/5f577836ab478e3bc2e48b2946f19c60081aaad1/line_oa_chat_261213_122351.jpeg';}"
+                                >
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // หากเลือกหมวด Compléments alimentaires (เซรั่ม) ให้แสดงรูปภาพสินค้า line_oa_chat_261213_124742.jpeg ขนาด 3:4
+                if (category === 'เซรั่ม') {
+                    grid.className = "grid grid-cols-1 gap-6 sm:gap-8 justify-items-center";
+                    grid.innerHTML = `
+                        <div class="luxury-card w-full max-w-xs sm:max-w-sm rounded-2xl overflow-hidden border border-brand-gold/40 p-3">
+                            <div class="aspect-[3/4] w-full overflow-hidden rounded-xl bg-brand-dark/50">
+                                <img
+                                    src="./line_oa_chat_261213_124742.jpeg"
+                                    alt="Compléments alimentaires - Madame Bangkok"
+                                    onclick="openImageLightbox(this.src, this.alt)"
+                                    title="คลิกเพื่อขยายดูรายละเอียด"
+                                    class="w-full h-full object-cover cursor-pointer transition-transform duration-300 hover:scale-[1.02]"
+                                    onerror="if(!this.dataset.retried){this.dataset.retried='true'; this.src='https://raw.githubusercontent.com/jxlly0webb/Fff/0a7bd5d56da1ca65357e5d2c1df7ac34d4346c7c/line_oa_chat_261213_124742.jpeg';}"
+                                >
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // หากเลือกหมวด Nos produits (ทั้งหมด) หรือ Soins du corps (สครับ) ให้แสดงรูปภาพสินค้าขนาด 3:4
+                if (category === 'all' || category === 'สครับ') {
+                    const bodyCareImages = [
+                        {
+                            src: './line_oa_chat_261213_122351.jpeg',
+                            alt: 'Produit Madame Bangkok 1',
+                            fallback: 'https://raw.githubusercontent.com/jxlly0webb/Fff/5f577836ab478e3bc2e48b2946f19c60081aaad1/line_oa_chat_261213_122351.jpeg'
+                        },
+                        {
+                            src: './line_oa_chat_261213_122745.jpeg',
+                            alt: 'Produit Madame Bangkok 2',
+                            fallback: 'https://raw.githubusercontent.com/jxlly0webb/Fff/59d4ebad2671f3ea541de2e615a4a624f90164c3/line_oa_chat_261213_122745.jpeg'
+                        },
+                        {
+                            src: './line_oa_chat_261213_122749.jpeg',
+                            alt: 'Produit Madame Bangkok 3',
+                            fallback: 'https://raw.githubusercontent.com/jxlly0webb/Fff/59d4ebad2671f3ea541de2e615a4a624f90164c3/line_oa_chat_261213_122749.jpeg'
+                        },
+                        {
+                            src: './line_oa_chat_261213_123443.jpeg',
+                            alt: 'Produit Madame Bangkok 4',
+                            fallback: 'https://raw.githubusercontent.com/jxlly0webb/Fff/a025ef0fc0c8fc6bad06fefe990c3d62701c1bd3/line_oa_chat_261213_123443.jpeg'
+                        },
+                        {
+                            src: './line_oa_chat_261213_123445.jpeg',
+                            alt: 'Produit Madame Bangkok 5',
+                            fallback: 'https://raw.githubusercontent.com/jxlly0webb/Fff/3f076e5dccd9c0155f2241b50aaef336c6da0f1d/line_oa_chat_261213_123445.jpeg'
+                        },
+                        {
+                            src: './line_oa_chat_261213_123447.jpeg',
+                            alt: 'Produit Madame Bangkok 6',
+                            fallback: 'https://raw.githubusercontent.com/jxlly0webb/Fff/a025ef0fc0c8fc6bad06fefe990c3d62701c1bd3/line_oa_chat_261213_123447.jpeg'
+                        },
+                        {
+                            src: './line_oa_chat_261213_123811.jpeg',
+                            alt: 'Produit Madame Bangkok 7',
+                            fallback: 'https://raw.githubusercontent.com/jxlly0webb/Fff/9e679a01faf320548dac47eb34f645fefb3f7598/line_oa_chat_261213_123811.jpeg'
+                        },
+                        {
+                            src: './line_oa_chat_261213_123813.jpeg',
+                            alt: 'Produit Madame Bangkok 8',
+                            fallback: 'https://raw.githubusercontent.com/jxlly0webb/Fff/9e679a01faf320548dac47eb34f645fefb3f7598/line_oa_chat_261213_123813.jpeg'
+                        },
+                        {
+                            src: './line_oa_chat_261213_123815.jpeg',
+                            alt: 'Produit Madame Bangkok 9',
+                            fallback: 'https://raw.githubusercontent.com/jxlly0webb/Fff/9e679a01faf320548dac47eb34f645fefb3f7598/line_oa_chat_261213_123815.jpeg'
+                        },
+                        {
+                            src: './line_oa_chat_261213_123816.jpeg',
+                            alt: 'Produit Madame Bangkok 10',
+                            fallback: 'https://raw.githubusercontent.com/jxlly0webb/Fff/9e679a01faf320548dac47eb34f645fefb3f7598/line_oa_chat_261213_123816.jpeg'
+                        },
+                        {
+                            src: './line_oa_chat_261213_123818.jpeg',
+                            alt: 'Produit Madame Bangkok 11',
+                            fallback: 'https://raw.githubusercontent.com/jxlly0webb/Fff/9e679a01faf320548dac47eb34f645fefb3f7598/line_oa_chat_261213_123818.jpeg'
+                        },
+                        {
+                            src: './line_oa_chat_261213_124340.jpeg',
+                            alt: 'Produit Madame Bangkok 12',
+                            fallback: 'https://raw.githubusercontent.com/jxlly0webb/Fff/3f076e5dccd9c0155f2241b50aaef336c6da0f1d/line_oa_chat_261213_124340.jpeg'
+                        },
+                        {
+                            src: './line_oa_chat_261213_124625.jpeg',
+                            alt: 'Produit Madame Bangkok 13',
+                            fallback: 'https://raw.githubusercontent.com/jxlly0webb/Fff/1e108e8c61c358fa81b94e9d293bf51d47a5ace7/line_oa_chat_261213_124625.jpeg'
+                        }
+                    ];
+
+                    grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 justify-items-center";
+                    grid.innerHTML = bodyCareImages.map(img => `
+                        <div class="luxury-card w-full max-w-xs sm:max-w-sm rounded-2xl overflow-hidden border border-brand-gold/40 p-3">
+                            <div class="aspect-[3/4] w-full overflow-hidden rounded-xl bg-brand-dark/50">
+                                <img
+                                    src="${img.src}"
+                                    alt="${img.alt}"
+                                    onclick="openImageLightbox(this.src, this.alt)"
+                                    title="คลิกเพื่อขยายดูรายละเอียด"
+                                    class="w-full h-full object-cover cursor-pointer transition-transform duration-300 hover:scale-[1.02]"
+                                    onerror="if(!this.dataset.retried){this.dataset.retried='true'; this.src='${img.fallback}';}"
+                                >
+                            </div>
+                        </div>
+                    `).join('');
+                    return;
+                }
+
+                // หากเลือกหมวด Promotions ให้เว้นว่างไว้โดยไม่แสดงรายการสินค้า
+                if (category === 'สำหรับเด็ก') {
+                    grid.innerHTML = '';
+                    return;
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // เปิดหน้าต่างขยายรูปภาพขนาดใหญ่ในหน้า 2
+        function openImageLightbox(src, alt = '') {
+            const modal = document.getElementById('image-lightbox');
+            const modalImg = document.getElementById('lightbox-img');
+            if (!modal || !modalImg) return;
+            modalImg.src = src;
+            modalImg.alt = alt;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // ปิดหน้าต่างขยายรูปภาพขนาดใหญ่
+        function closeImageLightbox(event) {
+            if (event && event.target && event.target.id !== 'image-lightbox') return;
+            const modal = document.getElementById('image-lightbox');
+            const modalImg = document.getElementById('lightbox-img');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (modalImg) modalImg.src = '';
+            document.body.style.overflow = '';
+        }
+
+        // ปิดหน้าต่างขยายรูปภาพด้วยปุ่ม ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeImageLightbox();
+            }
+        });
+
+        // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บ
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
